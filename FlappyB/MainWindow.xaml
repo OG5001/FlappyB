@@ -13,7 +13,13 @@
         </Grid.RowDefinitions>
         <Image Grid.Row="1" Source="/Jung.jpg" Stretch="Fill"></Image>
         <Canvas x:Name="palya" Grid.Row="1">
-            <Button x:Name="bt" Content="🐼" Canvas.Left="65" Canvas.Top="143" Height="34" Width="37" Click="bt_Click" FontSize="22" HorizontalAlignment="Left" VerticalAlignment="Center" Focusable="False"/>
+            <Image x:Name="bt"
+       Source="/Po_from_DreamWorks_Animation's_Kung_Fu_Panda.png"
+       Canvas.Left="65"
+       Canvas.Top="143"
+       Height="40"
+       Width="40"
+       Stretch="Uniform"/>
 
 
         </Canvas>

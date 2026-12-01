@@ -11,6 +11,7 @@
   <ItemGroup>
     <None Remove="Jung.jpg" />
     <None Remove="Kepek\akadaly.jpg" />
+    <None Remove="Po_from_DreamWorks_Animation%27s_Kung_Fu_Panda.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -21,6 +22,9 @@
 
   <ItemGroup>
     <Resource Include="Kepek\akadaly.jpg">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Resource>
+    <Resource Include="Po_from_DreamWorks_Animation's_Kung_Fu_Panda.png">
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Resource>
   </ItemGroup>
