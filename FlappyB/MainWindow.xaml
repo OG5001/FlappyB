@@ -15,8 +15,8 @@
         <Canvas x:Name="palya" Grid.Row="1">
             <Image x:Name="bt"
        Source="/Po_from_DreamWorks_Animation's_Kung_Fu_Panda.png"
-       Canvas.Left="65"
-       Canvas.Top="143"
+       Canvas.Left="-55"
+       Canvas.Top="124"
        Height="40"
        Width="40"
        Stretch="Uniform"/>

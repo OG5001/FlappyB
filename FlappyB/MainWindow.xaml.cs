@@ -31,21 +31,26 @@ namespace FlappyB
     {
         private DispatcherTimer timer;
 
-        private double sebesseg = 0;
-        private double gravitacio = 0.5;
-        private double akadalySebesseg = 3;
+        double sebesseg = 0;
+        double gravitacio = 0.5;
+        double akadalySebesseg = 5;
 
         int currentScore = 0;
 
-        private List<Akadaly> akadalyok = new List<Akadaly>();
+        List<Akadaly> akadalyok = new List<Akadaly>();
 
-        private Random random = new Random();
+        Random random = new Random();
 
-        private List<Rectangle> esocseppek = new List<Rectangle>();
-        private bool esoAktiv = false;
-        private Rectangle kodReteg;
-        private bool kodAktiv = false;
-        private int kodIdo = 0;
+        List<Rectangle> esocseppek = new List<Rectangle>();
+        bool esoAktiv = false;
+        Rectangle kodReteg;
+        Rectangle kodReteg2;
+        Rectangle kodReteg3;
+        Rectangle kodReteg4;
+        Rectangle kodReteg5;
+        Rectangle kodReteg6;
+        bool kodAktiv = false;
+        int kodIdo = 0;
 
         public MainWindow()
         {
@@ -238,18 +243,73 @@ namespace FlappyB
             kodReteg.Width = palya.ActualWidth;
             kodReteg.Height = palya.ActualHeight;
 
-            kodReteg.Fill = Brushes.LightGray;
-            kodReteg.Opacity = 0.35;
+            kodReteg.Fill = Brushes.DarkGray;
+            kodReteg.Opacity = 1;
 
-            Canvas.SetLeft(kodReteg, 0);
+            Canvas.SetLeft(kodReteg, 300);
             Canvas.SetTop(kodReteg, 0);
 
-            kodReteg.IsHitTestVisible = false;
+            kodReteg2 = new Rectangle();
+
+            kodReteg2.Width = palya.ActualWidth;
+            kodReteg2.Height = palya.ActualHeight;
+
+            kodReteg2.Fill = Brushes.LightGray;
+            kodReteg2.Opacity = 0.9;
+
+            Canvas.SetLeft(kodReteg2, 275);
+            Canvas.SetTop(kodReteg2, 0);
+
+            kodReteg3 = new Rectangle();
+
+            kodReteg3.Width = palya.ActualWidth;
+            kodReteg3.Height = palya.ActualHeight;
+
+            kodReteg3.Fill = Brushes.LightGray;
+            kodReteg3.Opacity = 0.8;
+
+            Canvas.SetLeft(kodReteg3, 250);
+            Canvas.SetTop(kodReteg3, 0);
+
+            kodReteg4 = new Rectangle();
+
+            kodReteg4.Width = palya.ActualWidth;
+            kodReteg4.Height = palya.ActualHeight;
+
+            kodReteg4.Fill = Brushes.LightGray;
+            kodReteg4.Opacity = 0.7;
+
+            Canvas.SetLeft(kodReteg4, 225);
+            Canvas.SetTop(kodReteg4, 0);
+
+            kodReteg5 = new Rectangle();
+
+            kodReteg5.Width = palya.ActualWidth;
+            kodReteg5.Height = palya.ActualHeight;
+
+            kodReteg5.Fill = Brushes.LightGray;
+            kodReteg5.Opacity = 0.6;
+
+            Canvas.SetLeft(kodReteg5, 200);
+            Canvas.SetTop(kodReteg5, 0);
+
+            kodReteg6 = new Rectangle();
+
+            kodReteg6.Width = palya.ActualWidth;
+            kodReteg6.Height = palya.ActualHeight;
+
+            kodReteg6.Fill = Brushes.LightGray;
+            kodReteg6.Opacity = 0.5;
+
+            Canvas.SetLeft(kodReteg6, 175);
+            Canvas.SetTop(kodReteg6, 0);
 
             palya.Children.Add(kodReteg);
-
-            kodAktiv = true;
-            kodIdo = 0;
+            palya.Children.Add(kodReteg2);
+            palya.Children.Add(kodReteg3);
+            palya.Children.Add(kodReteg4);
+            palya.Children.Add(kodReteg5);
+            palya.Children.Add(kodReteg6);
         }
 
 
@@ -301,7 +361,7 @@ namespace FlappyB
         {
             timer.Stop();
 
-            MessageBox.Show("Vesztettél!");
+            MessageBox.Show($"Vesztettél! Elért Pontszám: {currentScore}");
         }
 
         private void Timer_Tick(object sender, EventArgs e)
@@ -331,9 +391,6 @@ namespace FlappyB
 
             sebesseg = 0;
 
-            esoAktiv = false;
-            kodAktiv = false;
-            kodIdo = 0;
 
             foreach (Rectangle csepp in esocseppek)
             {
@@ -342,12 +399,14 @@ namespace FlappyB
 
             esocseppek.Clear();
 
-            if (kodReteg != null)
-            {
-                palya.Children.Remove(kodReteg);
+            palya.Children.Remove(kodReteg);
+            palya.Children.Remove(kodReteg2);
+            palya.Children.Remove(kodReteg3);
+            palya.Children.Remove(kodReteg4);
+            palya.Children.Remove(kodReteg5);
+            palya.Children.Remove(kodReteg6);
 
-                kodReteg = null;
-            }
+
 
             for (int i = 0; i < akadalyok.Count; i++)
             {
@@ -380,6 +439,11 @@ namespace FlappyB
             timer.Start();
 
             this.Focus();
+
+            if (currentScore == 100)
+            {
+
+            }
         }
 
         private void EsőStart()
@@ -404,6 +468,8 @@ namespace FlappyB
             timer.Start();
 
             this.Focus();
+
+
         }
 
         private void EsőKodStart()
@@ -420,7 +486,7 @@ namespace FlappyB
 
             this.Focus();
         }
-
+         
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             gameStart();
