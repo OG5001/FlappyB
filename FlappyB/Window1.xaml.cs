@@ -25,8 +25,10 @@ namespace FlappyB
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             this.Hide();
-            MainWindow w = new MainWindow();
+            MainWindow w = new MainWindow("alap");
             w.Show();
+            
         }
+
     }
 }

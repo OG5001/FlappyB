@@ -8,6 +8,10 @@
         Title="Window1" Height="450" Width="800">
     <Grid>
         <Image Source="/kungfup.jpg" Stretch="Fill"></Image>
-        <Button Content="Button" HorizontalAlignment="Left" Margin="29,25,0,0" VerticalAlignment="Top" Click="Button_Click" Height="54" Width="106"/>
+        <Button Background="LightGreen" Content="Easy" HorizontalAlignment="Left" Margin="29,25,0,0" VerticalAlignment="Top" Click="Button_Click" Height="54" Width="106"/>
+        <TextBlock HorizontalAlignment="Left" Margin="628,278,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="145" Height="135" FontSize="36" FontFamily="Chiller"><Run Language="hu-hu" Text="A Sárkány Harcos Küldetése"/><LineBreak/><Run Language="hu-hu"/></TextBlock>
+        <Button Background="OrangeRed" Content="Medium (Eső)" HorizontalAlignment="Left" Margin="29,96,0,0" VerticalAlignment="Top" Height="51" Width="106"/>
+        <Button Background="OrangeRed" Content="Medium (Köd)" HorizontalAlignment="Left" Margin="29,168,0,0" VerticalAlignment="Top" Height="49" Width="106"/>
+        <Button Background="Red" Content="Hard (Eső + Köd)" HorizontalAlignment="Left" Margin="29,238,0,0" VerticalAlignment="Top" Height="50" Width="106"/>
     </Grid>
 </Window>

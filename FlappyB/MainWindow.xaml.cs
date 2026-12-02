@@ -52,7 +52,7 @@ namespace FlappyB
         bool kodAktiv = false;
         int kodIdo = 0;
 
-        public MainWindow()
+        public MainWindow(string jatekMod = "alap")
         {
             InitializeComponent();
 
@@ -64,12 +64,30 @@ namespace FlappyB
 
             PreviewKeyDown += MainWindow_KeyDown;
 
-            Loaded += MainWindow_Loaded;
+            Loaded += (s, e) =>
+            {
+                AkadalyokLetrehozasa();
+
+                if (jatekMod == "eso")
+                {
+                    EsőStart();
+                }
+                else if (jatekMod == "kod")
+                {
+                    KodStart();
+                }
+                else if (jatekMod == "kodeso")
+                {
+                    EsőKodStart();
+                }
+            };
         }
 
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
             AkadalyokLetrehozasa();
+
+            gameStart();
         }
 
         private void AkadalyokLetrehozasa()
